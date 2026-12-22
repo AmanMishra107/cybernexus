@@ -1,0 +1,57 @@
+{
+  "name": "cybernexus",
+  "private": true,
+  "version": "3.0.0",
+  "description": "CyberNexus v3.0.0 — AI-powered cybersecurity intelligence and security operations platform",
+  "author": "Aman Mishra",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:web": "vite",
+    "dev:api": "node server/start.js",
+    "build": "vite build && node scripts/build-worker.js",
+    "test": "node --test tests/analysis.test.js tests/provider.test.js tests/team.test.js tests/v3.test.js tests/security.test.js",
+    "test:unit": "node --test tests/analysis.test.js tests/provider.test.js",
+    "test:integration": "node --test tests/team.test.js tests/v3.test.js tests/security.test.js",
+    "test:python": "python -m unittest discover -s tests",
+    "preview": "vite preview",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node server/setup.js --migrate-only",
+    "db:seed": "node server/setup.js --seed",
+    "db:health": "node server/setup.js --health",
+    "start": "node server/start.js",
+    "setup": "node server/setup.js",
+    "ml:train": "python scripts/train.py"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/space-grotesk": "^5.2.5",
+    "d3-geo": "^3.1.1",
+    "fflate": "^0.8.2",
+    "google-auth-library": "^10.5.0",
+    "lucide-react": "^0.544.0",
+    "nodemailer": "^8.0.1",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.16.3",
+    "postal-mime": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "drizzle-kit": "0.31.10",
+    "drizzle-orm": "0.45.2",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.1.0",
+    "vite": "^7.2.2"
+  }
+}

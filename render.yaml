@@ -1,0 +1,20 @@
+{
+  "services": [
+    {
+      "type": "web",
+      "name": "cybernexus-v3",
+      "env": "docker",
+      "dockerfilePath": "./Dockerfile",
+      "healthCheckPath": "/api/health/live",
+      "envVars": [
+        { "key": "NODE_ENV", "value": "production" },
+        { "key": "HOST", "value": "0.0.0.0" },
+        { "key": "PORT", "value": "8000" },
+        { "key": "PUBLIC_ORIGIN", "sync": false },
+        { "key": "DATABASE_URL", "sync": false },
+        { "key": "SESSION_SECRET", "generateValue": true },
+        { "key": "ENCRYPTION_KEY", "generateValue": true }
+      ]
+    }
+  ]
+}

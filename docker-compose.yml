@@ -1,0 +1,43 @@
+services:
+  cybernexus:
+    build: .
+    container_name: cybernexus-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8000
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://127.0.0.1:8000}
+    volumes:
+      - cybernexus_data:/app/var
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/api/health/live"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Optional local PostgreSQL for staging/testing (enable with: docker compose --profile postgres up)
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cybernexus
+      POSTGRES_USER: cybernexus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-in-env}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cybernexus"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  cybernexus_data:
+  pg_data:

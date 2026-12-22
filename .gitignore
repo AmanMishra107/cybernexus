@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env*
+!.env.example
+__pycache__/
+.venv/
+.sites-runtime/
+*.log
+
+var/
+*.sqlite*
+*.pem
+*.key
